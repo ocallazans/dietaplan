@@ -15,6 +15,8 @@
     
     <!-- jsPDF Library for PDF Generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- jsPDF-AutoTable for better tables/layouts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
 
     <style>
         /* Estilos personalizados para complementar o Tailwind */
@@ -46,6 +48,14 @@
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
+        }
+        /* Custom checkbox checked style */
+        input[type="checkbox"]:checked + span {
+            color: #14b8a6; /* teal-500 */
+        }
+        input[type="checkbox"]:checked {
+            background-color: #14b8a6;
+            border-color: #0f766e;
         }
     </style>
 </head>
@@ -119,6 +129,105 @@
                      <div class="md:col-span-2">
                         <label for="restrictions" class="block mb-2 font-medium text-slate-300">Restrições ou Alimentos que não gosta?</label>
                         <input type="text" id="restrictions" name="restrictions" class="w-full bg-slate-700/50 text-white rounded-lg p-3 border border-slate-600 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" placeholder="Ex: Lactose, glúten, não como brócolis...">
+                    </div>
+                </fieldset>
+
+                <!-- NOVA SEÇÃO: Preferências Alimentares -->
+                <fieldset>
+                    <legend class="text-xl font-semibold text-white mb-4 border-b border-slate-600 w-full pb-2">3. Suas Preferências Alimentares</legend>
+                    <p class="text-slate-400 mb-6">Selecione os alimentos que você mais gosta para montarmos um cardápio ideal.</p>
+
+                    <!-- Frutas -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold text-lg text-slate-200 mb-3">Frutas</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                            <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_fruit_banana" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🍌 Banana</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_fruit_apple" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🍎 Maçã</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_fruit_strawberry" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🍓 Morango</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_fruit_avocado" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🥑 Abacate</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_fruit_orange" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🍊 Laranja</span>
+                            </label>
+                             <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_fruit_grape" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🍇 Uva</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Legumes e Verduras -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold text-lg text-slate-200 mb-3">Legumes & Verduras</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                             <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_veg_broccoli" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🥦 Brócolis</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_veg_carrot" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🥕 Cenoura</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_veg_sweetpotato" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🥔 Batata Doce</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_veg_lettuce" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🥬 Alface</span>
+                            </label>
+                             <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_veg_tomato" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🍅 Tomate</span>
+                            </label>
+                              <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_veg_onion" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🧅 Cebola</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Proteínas -->
+                    <div>
+                        <h3 class="font-semibold text-lg text-slate-200 mb-3">Fontes de Proteína</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                             <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_protein_chicken" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🍗 Frango</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_protein_meat" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🥩 Carne Vermelha</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_protein_fish" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🐟 Peixe</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_protein_eggs" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🥚 Ovos</span>
+                            </label>
+                             <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_protein_cheese" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🧀 Queijo</span>
+                            </label>
+                              <label class="flex items-center gap-3 bg-slate-700/50 p-3 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-700 transition-colors">
+                                <input type="checkbox" name="food_protein_yogurt" class="form-checkbox bg-slate-900 border-slate-600 text-teal-500 focus:ring-teal-500 rounded">
+                                <span class="font-medium">🥛 Iogurte/Leite</span>
+                            </label>
+                        </div>
                     </div>
                 </fieldset>
 
@@ -200,191 +309,133 @@
         // Form Submission Logic
         dietForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
-            // 1. Collect form data
             const formData = new FormData(dietForm);
             userData = Object.fromEntries(formData.entries());
-            
-            // Convert numeric values
             userData.age = parseInt(userData.age);
             userData.weight = parseFloat(userData.weight);
             userData.height = parseInt(userData.height);
             userData.activity = parseFloat(userData.activity);
-
-            // 2. Show loading animation
             formStep.classList.add('hidden');
             loadingStep.classList.remove('hidden');
-
-            // 3. Simulate processing and calculate diet
             setTimeout(() => {
                 dietPlan = calculateDiet(userData);
-                
-                // 4. Display results on payment step
                 document.getElementById('calories-result').textContent = `${dietPlan.totalCalories} kcal`;
                 document.getElementById('protein-result').textContent = `${dietPlan.proteinGrams} g`;
                 document.getElementById('carbs-result').textContent = `${dietPlan.carbGrams} g`;
-
-                // 5. Show payment step
                 loadingStep.classList.add('hidden');
                 paymentStep.classList.remove('hidden');
-            }, 2500); // Simulate 2.5 seconds of processing
+            }, 2500);
         });
         
-        // Payment Button Logic
         payButton.addEventListener('click', () => {
-             // Simulate payment processing
             payButton.textContent = 'Processando Pagamento...';
             payButton.disabled = true;
-
             setTimeout(() => {
                 paymentStep.classList.add('hidden');
                 downloadStep.classList.remove('hidden');
-            }, 2000); // Simulate 2 seconds of payment API call
+            }, 2000);
         });
 
-        // Download Button Logic
         downloadButton.addEventListener('click', () => {
             generatePDF(userData, dietPlan);
         });
 
-        // --- Core Calculation Logic ---
-
         function calculateDiet(data) {
-            // Step 1: Calculate BMR (Basal Metabolic Rate) using Mifflin-St Jeor formula
             let bmr;
             if (data.gender === 'male') {
                 bmr = (10 * data.weight) + (6.25 * data.height) - (5 * data.age) + 5;
             } else {
                 bmr = (10 * data.weight) + (6.25 * data.height) - (5 * data.age) - 161;
             }
-
-            // Step 2: Calculate TDEE (Total Daily Energy Expenditure)
             const tdee = bmr * data.activity;
-
-            // Step 3: Adjust calories based on goal
             let totalCalories;
             switch (data.goal) {
-                case 'lose':
-                    totalCalories = tdee - 500; // Caloric deficit for weight loss
-                    break;
-                case 'gain':
-                    totalCalories = tdee + 400; // Caloric surplus for muscle gain
-                    break;
-                default: // 'maintain'
-                    totalCalories = tdee;
-                    break;
+                case 'lose': totalCalories = tdee - 500; break;
+                case 'gain': totalCalories = tdee + 400; break;
+                default: totalCalories = tdee; break;
             }
             totalCalories = Math.round(totalCalories);
-
-            // Step 4: Calculate Macronutrients (example split: 40% C, 30% P, 30% F)
             const proteinGrams = Math.round((totalCalories * 0.30) / 4);
             const carbGrams = Math.round((totalCalories * 0.40) / 4);
             const fatGrams = Math.round((totalCalories * 0.30) / 9);
-
-            return {
-                totalCalories,
-                proteinGrams,
-                carbGrams,
-                fatGrams
-            };
+            return { totalCalories, proteinGrams, carbGrams, fatGrams };
         }
         
-        // --- PDF Generation Logic ---
+        // --- LÓGICA DE GERAÇÃO DE PDF REVERTIDA PARA O MODELO SIMPLES ---
         async function generatePDF(user, plan) {
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
-            
-            const pageWidth = doc.internal.pageSize.getWidth();
-            const margin = 15;
-            let y = 20;
 
-            // Header
+            let y = 20; // Posição Y inicial
+            const margin = 15;
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+
+            // Função auxiliar para adicionar texto e cuidar de quebras de página
+            const addText = (text, size, style, x, options = {}) => {
+                if (y > pageHeight - 25) { // Verifica se precisa de uma nova página
+                    doc.addPage();
+                    y = 20;
+                }
+                doc.setFontSize(size);
+                doc.setFont('helvetica', style);
+                
+                const textLines = doc.splitTextToSize(text, options.maxWidth || (pageWidth - margin * 2));
+                doc.text(textLines, x, y, options);
+                
+                y += (textLines.length * size * 0.35) + 3; // Incrementa a posição y
+            };
+
+            // Título
             doc.setFontSize(22);
-            doc.setFont("helvetica", "bold");
-            doc.text("Seu Plano de Dieta Personalizado", pageWidth / 2, y, { align: "center" });
-            y += 10;
-            doc.setFontSize(14);
-            doc.setFont("helvetica", "normal");
-            doc.text(`Preparado para: ${user.name}`, pageWidth / 2, y, { align: "center" });
+            doc.setFont('helvetica', 'bold');
+            doc.text(`Plano de Dieta para ${user.name}`, pageWidth / 2, y, { align: 'center' });
             y += 15;
             
             // Resumo
-            doc.setFontSize(16);
-            doc.setFont("helvetica", "bold");
-            doc.text("Resumo das suas Metas Diárias", margin, y);
-            y += 8;
-            doc.setFontSize(12);
-            doc.setFont("helvetica", "normal");
-            doc.text(`- Objetivo: ${user.goal === 'lose' ? 'Emagrecer' : user.goal === 'gain' ? 'Ganhar Massa Muscular' : 'Manter o Peso'}`, margin + 5, y);
-            y += 7;
-            doc.text(`- Total de Calorias: ${plan.totalCalories} kcal`, margin + 5, y);
-            y += 7;
-            doc.text(`- Proteínas: ${plan.proteinGrams}g`, margin + 5, y);
-            y += 7;
-            doc.text(`- Carboidratos: ${plan.carbGrams}g`, margin + 5, y);
-            y += 7;
-            doc.text(`- Gorduras: ${plan.fatGrams}g`, margin + 5, y);
-            y += 15;
-            
-            // Cardápio Sugerido (Exemplo)
-            doc.setFontSize(16);
-            doc.setFont("helvetica", "bold");
-            doc.text("Exemplo de Cardápio para 1 Dia", margin, y);
+            addText('Resumo das suas metas diárias:', 16, 'bold', margin);
+            addText(`- Calorias Totais: ${plan.totalCalories} kcal`, 12, 'normal', margin + 5);
+            addText(`- Proteínas: ${plan.proteinGrams}g`, 12, 'normal', margin + 5);
+            addText(`- Carboidratos: ${plan.carbGrams}g`, 12, 'normal', margin + 5);
+            addText(`- Gorduras: ${plan.fatGrams}g`, 12, 'normal', margin + 5);
             y += 10;
             
-            const mealPlanExample = {
-                "Café da Manhã (08:00)": [
-                    "Ovos mexidos (3 unidades)",
-                    "Fatia de pão integral (2 unidades)",
-                    "Fruta (1 porção, ex: mamão)"
-                ],
-                "Lanche da Manhã (10:30)": [
-                    "Iogurte natural (1 pote)",
-                    "Castanhas (1 punhado)"
-                ],
-                "Almoço (13:00)": [
-                    "Filé de frango grelhado (150g)",
-                    "Arroz integral (4 colheres de sopa)",
-                    "Feijão (2 conchas)",
-                    "Salada de folhas verdes à vontade"
-                ],
-                "Lanche da Tarde (16:30)": [
-                    "Whey Protein (1 scoop) com água",
-                    "Banana (1 unidade)"
-                ],
-                "Jantar (20:00)": [
-                    "Salmão assado (1 posta de 150g)",
-                    "Batata doce cozida (150g)",
-                    "Brócolis no vapor"
-                ]
+            // Plano Semanal
+            const weeklyMealPlan = {
+                "Segunda-feira": { "Café da Manhã": ["Ovos mexidos (3 un.)", "Pão integral (2 fatias)", "Mamão (1 fatia)"], "Lanche da Manhã": ["Iogurte natural (1 pote)", "Castanhas (1 punhado)"], "Almoço": ["Filé de frango grelhado (150g)", "Arroz integral (4 col. sopa)", "Feijão (2 conchas)", "Salada de folhas"], "Lanche da Tarde": ["Whey Protein (1 scoop)", "Banana (1 un.)"], "Jantar": ["Salmão assado (150g)", "Batata doce (150g)", "Brócolis no vapor"] },
+                "Terça-feira": { "Café da Manhã": ["Mingau de aveia (4 col. sopa)", "Frutas vermelhas (1 xícara)"], "Lanche da Manhã": ["Maçã (1 un.)", "Pasta de amendoim (1 col. sopa)"], "Almoço": ["Carne moída refogada (150g)", "Purê de mandioquinha (3 col. sopa)", "Vagem cozida"], "Lanche da Tarde": ["Queijo cottage (3 col. sopa)", "Tomate cereja"], "Jantar": ["Omelete (3 ovos) com queijo e espinafre", "Salada de folhas"] },
+                "Quarta-feira": { "Café da Manhã": ["Vitamina: Abacate (1/2)", "Leite (200ml)", "Aveia (2 col. sopa)"], "Lanche da Manhã": ["Pera (1 un.)", "Nozes (4 un.)"], "Almoço": ["Filé de tilápia (150g)", "Arroz 7 grãos (4 col. sopa)", "Couve refogada"], "Lanche da Tarde": ["Iogurte Grego (1 pote)"], "Jantar": ["Sopa de legumes com frango desfiado"] },
+                "Quinta-feira": { "Café da Manhã": ["Crepioca (1 ovo + 2 col. tapioca)", "Queijo minas (2 fatias)"], "Lanche da Manhã": ["Mix de castanhas (30g)"], "Almoço": ["Bife acebolado (150g)", "Arroz branco (4 col. sopa)", "Feijão (2 conchas)", "Salada de tomate"], "Lanche da Tarde": ["Laranja (1 un.)", "Whey Protein (1 scoop)"], "Jantar": ["Frango xadrez versão fit com legumes"] },
+                "Sexta-feira": { "Café da Manhã": ["Pão integral (2 fatias)", "Ovo pochê (2 un.)", "Abacate amassado"], "Lanche da Manhã": ["Uvas (1 cacho pequeno)"], "Almoço": ["Strogonoff de frango fit", "Arroz integral (4 col. sopa)"], "Lanche da Tarde": ["Iogurte natural (1 pote)"], "Jantar": ["Panqueca integral com carne (2 un.)", "Salada de folhas"] },
+                "Sábado": { "Café da Manhã": ["Panquecas fit com aveia", "Frutas e mel"], "Lanche da Manhã": ["Melão em cubos (1 fatia)"], "Almoço": ["Feijoada leve", "Arroz", "Couve refogada", "Laranja"], "Lanche da Tarde": ["Queijo coalho grelhado (2 espetos)"], "Jantar": ["Espetinho de frango com legumes"] },
+                "Domingo": { "Café da Manhã": ["Pão na chapa com queijo minas", "Café com leite"], "Lanche da Manhã": ["Salada de frutas"], "Almoço": ["Macarronada integral à bolonhesa", "Salada verde"], "Lanche da Tarde": ["Pipoca (feita sem óleo)"], "Jantar": ["Sanduíche natural com patê de frango"] }
             };
-            
-            doc.setFontSize(12);
-            for (const meal in mealPlanExample) {
-                doc.setFont("helvetica", "bold");
-                doc.text(meal, margin, y);
-                y += 6;
-                doc.setFont("helvetica", "normal");
-                mealPlanExample[meal].forEach(item => {
-                    doc.text(`- ${item}`, margin + 5, y);
-                    y += 6;
-                });
-                y += 4;
+
+            for (const day in weeklyMealPlan) {
+                y += 5; 
+                addText(day, 14, 'bold', margin);
+                const meals = weeklyMealPlan[day];
+                for (const meal in meals) {
+                    addText(meal, 11, 'bold', margin + 5);
+                    const foodItems = meals[meal];
+                    foodItems.forEach(item => {
+                        addText(`• ${item}`, 10, 'normal', margin + 10);
+                    });
+                     y += 2;
+                }
             }
-
-            // Disclaimer
-            y = doc.internal.pageSize.getHeight() - 25;
-            doc.setFontSize(10);
-            doc.setTextColor(100);
-            doc.text("AVISO IMPORTANTE:", margin, y);
-            y += 5;
-            doc.text("Este plano alimentar é uma sugestão gerada por algoritmos com base nos dados fornecidos. Ele não substitui a consulta com um nutricionista ou médico. Consulte um profissional de saúde antes de iniciar qualquer dieta.", margin, y, { maxWidth: pageWidth - (margin * 2) });
-
-
+            
+            // Aviso Legal
+            y += 10;
+            addText("AVISO IMPORTANTE:", 10, 'bold', margin);
+            const disclaimerText = "Este plano alimentar é uma sugestão gerada por algoritmos com base nos dados fornecidos. Ele não substitui a consulta com um nutricionista ou médico. Consulte um profissional de saúde antes de iniciar qualquer dieta.";
+            addText(disclaimerText, 8, 'normal', margin, { maxWidth: pageWidth - (margin * 2) });
+            
             doc.save(`Plano_Dieta_${user.name.replace(/\s+/g, '_')}.pdf`);
         }
-
     </script>
-
 </body>
 </html>
+
+
+ 
