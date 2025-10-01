@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Dieta Personalizado - Monte sua Dieta Online</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- jsPDF Library for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        /* Estilos personalizados para complementar o Tailwind */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Efeito de gradiente animado para o fundo */
+        .animated-gradient {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #475569);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* Estilo para o spinner de carregamento */
+        .loader {
+            border: 4px solid #f3f3f3; /* Light grey */
+            border-top: 4px solid #3498db; /* Blue */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="animated-gradient text-gray-200 min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-3xl bg-slate-800/60 backdrop-blur-sm rounded-2xl shadow-2xl p-6 md:p-10 transition-all duration-500" id="main-container">
+
+        <!-- ETAPA 1: Formulário de Coleta de Dados -->
+        <div id="form-step">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-white mb-2">Seu Plano de Dieta Personalizado</h1>
+                <p class="text-lg text-slate-400">Preencha os dados abaixo para que nossa IA crie um plano alimentar exclusivo para você.</p>
+            </div>
+
+            <form id="diet-form" class="space-y-6">
+                <!-- Seção de Dados Pessoais -->
+                <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <legend class="text-xl font-semibold text-white mb-4 border-b border-slate-600 w-full col-span-full pb-2">1. Suas Informações</legend>
+                    <div>
+                        <label for="name" class="block mb-2 font-medium text-slate-300">Seu Nome</label>
+                        <input type="text" id="name" name="name" class="w-full bg-slate-700/50 text-white rounded-lg p-3 border border-slate-600 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" required placeholder="Ex: João Silva">
+                    </div>
+                    <div>
+                        <label for="age" class="block mb-2 font-medium text-slate-300">Idade</label>
+                        <input type="number" id="age" name="age" min="15" max="100" class="w-full bg-slate-700/50 text-white rounded-lg p-3 border border-slate-600 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" required placeholder="Ex: 28">
+                    </div>
+                    <div>
+                        <label for="weight" class="block mb-2 font-medium text-slate-300">Peso (kg)</label>
+                        <input type="number" id="weight" name="weight" step="0.1" class="w-full bg-slate-700/50 text-white rounded-lg p-3 border border-slate-600 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" required placeholder="Ex: 75.5">
+                    </div>
+                    <div>
+                        <label for="height" class="block mb-2 font-medium text-slate-300">Altura (cm)</label>
+                        <input type="number" id="height" name="height" class="w-full bg-slate-700/50 text-white rounded-lg p-3 border border-slate-600 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" required placeholder="Ex: 180">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block mb-2 font-medium text-slate-300">Gênero</label>
+                        <div class="flex gap-4">
+                            <label class="flex items-center space-x-2 bg-slate-700/50 p-3 rounded-lg border border-slate-600 flex-1 cursor-pointer hover:bg-slate-700">
+                                <input type="radio" name="gender" value="male" class="form-radio text-teal-500 focus:ring-teal-500" required>
+                                <span>Masculino</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-slate-700/50 p-3 rounded-lg border border-slate-600 flex-1 cursor-pointer hover:bg-slate-700">
+                                <input type="radio" name="gender" value="female" class="form-radio text-teal-500 focus:ring-teal-500">
+                                <span>Feminino</span>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <!-- Seção de Atividade e Objetivo -->
+                <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <legend class="text-xl font-semibold text-white mb-4 border-b border-slate-600 w-full col-span-full pb-2">2. Estilo de Vida e Metas</legend>
+                     <div>
+                        <label for="activity" class="block mb-2 font-medium text-slate-300">Nível de Atividade Física</label>
+                        <select id="activity" name="activity" class="w-full bg-slate-700/50 text-white rounded-lg p-3 border border-slate-600 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" required>
+                            <option value="1.2">Sedentário (pouco ou nenhum exercício)</option>
+                            <option value="1.375">Levemente Ativo (1-3 dias/semana)</option>
+                            <option value="1.55">Moderadamente Ativo (3-5 dias/semana)</option>
+                            <option value="1.725">Muito Ativo (6-7 dias/semana)</option>
+                            <option value="1.9">Extremamente Ativo (trabalho físico/treino intenso)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="goal" class="block mb-2 font-medium text-slate-300">Qual seu objetivo principal?</label>
+                        <select id="goal" name="goal" class="w-full bg-slate-700/50 text-white rounded-lg p-3 border border-slate-600 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" required>
+                            <option value="lose">Emagrecer (perder gordura)</option>
+                            <option value="maintain">Manter o peso atual</option>
+                            <option value="gain">Ganhar Massa Muscular (hipertrofia)</option>
+                        </select>
+                    </div>
+                     <div class="md:col-span-2">
+                        <label for="restrictions" class="block mb-2 font-medium text-slate-300">Restrições ou Alimentos que não gosta?</label>
+                        <input type="text" id="restrictions" name="restrictions" class="w-full bg-slate-700/50 text-white rounded-lg p-3 border border-slate-600 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" placeholder="Ex: Lactose, glúten, não como brócolis...">
+                    </div>
+                </fieldset>
+
+                <div class="text-center pt-4">
+                    <button type="submit" class="w-full md:w-auto bg-teal-600 hover:bg-teal-500 text-white font-bold py-4 px-10 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Montar Minha Dieta Agora
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ETAPA 2: Carregamento -->
+        <div id="loading-step" class="hidden text-center py-20">
+            <div class="loader mx-auto"></div>
+            <h2 class="text-2xl font-semibold text-white mt-6">Analisando seus dados...</h2>
+            <p class="text-slate-400">Estamos criando o plano perfeito para você!</p>
+        </div>
+
+        <!-- ETAPA 3: Pagamento -->
+        <div id="payment-step" class="hidden text-center">
+             <h2 class="text-3xl font-bold text-white mb-3">Seu plano está quase pronto!</h2>
+            <p class="text-slate-300 mb-6">Calculamos suas necessidades diárias com base nas suas informações.</p>
+            
+            <div class="bg-slate-700/50 rounded-xl p-6 mb-8 max-w-md mx-auto">
+                <h3 class="font-semibold text-white text-xl mb-4">Resumo do seu Plano:</h3>
+                <div class="flex justify-around text-center">
+                    <div>
+                        <p class="text-sm text-slate-400">Calorias Diárias</p>
+                        <p id="calories-result" class="text-2xl font-bold text-teal-400">-</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-400">Proteínas</p>
+                        <p id="protein-result" class="text-2xl font-bold text-teal-400">-</p>
+                    </div>
+                     <div>
+                        <p class="text-sm text-slate-400">Carboidratos</p>
+                        <p id="carbs-result" class="text-2xl font-bold text-teal-400">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-lg text-white mb-6">Para ter acesso ao PDF completo com o cardápio detalhado, lista de compras e receitas, finalize o pagamento.</p>
+
+            <button id="pay-button" class="w-full md:w-auto bg-green-600 hover:bg-green-500 text-white font-bold py-4 px-10 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center justify-center mx-auto gap-3">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-48.42,16-15.16,16,15.16a8,8,0,0,0,10.84-11.74l-21.16-20a8,8,0,0,0-11.32,0l-21.16,20a8,8,0,1,0,10.8,11.74ZM152,88H136V72a8,8,0,0,0-16,0V88H104a8,8,0,0,0,0,16h16v8a8,8,0,0,0,16,0V104h16a8,8,0,0,0,0-16Z"></path></svg>
+                Liberar PDF por Apenas R$ 10,00
+            </button>
+            <p class="text-sm text-slate-500 mt-4">Pagamento seguro e liberação imediata.</p>
+        </div>
+        
+        <!-- ETAPA 4: Download -->
+        <div id="download-step" class="hidden text-center py-10">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-green-400 mx-auto mb-4" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <h2 class="text-3xl font-bold text-white mb-2">Pagamento Aprovado!</h2>
+            <p class="text-slate-300 mb-8">Seu plano de dieta personalizado foi gerado com sucesso. Clique abaixo para fazer o download.</p>
+            <button id="download-button" class="w-full md:w-auto bg-teal-600 hover:bg-teal-500 text-white font-bold py-4 px-10 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center justify-center mx-auto gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,122.34a8,8,0,0,1-11.32,0L136,56,69.66,122.34a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,213.66,122.34ZM128,120a8,8,0,0,0-8,8v72a8,8,0,0,0,16,0V128A8,8,0,0,0,128,120ZM216,184H176a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16ZM40,200h40a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16Z" transform="rotate(90 128 128)"></path></svg>
+                Baixar meu PDF
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Store user data globally for PDF generation
+        let userData = {};
+        let dietPlan = {};
+
+        // DOM Elements
+        const formStep = document.getElementById('form-step');
+        const loadingStep = document.getElementById('loading-step');
+        const paymentStep = document.getElementById('payment-step');
+        const downloadStep = document.getElementById('download-step');
+        const dietForm = document.getElementById('diet-form');
+        const payButton = document.getElementById('pay-button');
+        const downloadButton = document.getElementById('download-button');
+
+        // Form Submission Logic
+        dietForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // 1. Collect form data
+            const formData = new FormData(dietForm);
+            userData = Object.fromEntries(formData.entries());
+            
+            // Convert numeric values
+            userData.age = parseInt(userData.age);
+            userData.weight = parseFloat(userData.weight);
+            userData.height = parseInt(userData.height);
+            userData.activity = parseFloat(userData.activity);
+
+            // 2. Show loading animation
+            formStep.classList.add('hidden');
+            loadingStep.classList.remove('hidden');
+
+            // 3. Simulate processing and calculate diet
+            setTimeout(() => {
+                dietPlan = calculateDiet(userData);
+                
+                // 4. Display results on payment step
+                document.getElementById('calories-result').textContent = `${dietPlan.totalCalories} kcal`;
+                document.getElementById('protein-result').textContent = `${dietPlan.proteinGrams} g`;
+                document.getElementById('carbs-result').textContent = `${dietPlan.carbGrams} g`;
+
+                // 5. Show payment step
+                loadingStep.classList.add('hidden');
+                paymentStep.classList.remove('hidden');
+            }, 2500); // Simulate 2.5 seconds of processing
+        });
+        
+        // Payment Button Logic
+        payButton.addEventListener('click', () => {
+             // Simulate payment processing
+            payButton.textContent = 'Processando Pagamento...';
+            payButton.disabled = true;
+
+            setTimeout(() => {
+                paymentStep.classList.add('hidden');
+                downloadStep.classList.remove('hidden');
+            }, 2000); // Simulate 2 seconds of payment API call
+        });
+
+        // Download Button Logic
+        downloadButton.addEventListener('click', () => {
+            generatePDF(userData, dietPlan);
+        });
+
+        // --- Core Calculation Logic ---
+
+        function calculateDiet(data) {
+            // Step 1: Calculate BMR (Basal Metabolic Rate) using Mifflin-St Jeor formula
+            let bmr;
+            if (data.gender === 'male') {
+                bmr = (10 * data.weight) + (6.25 * data.height) - (5 * data.age) + 5;
+            } else {
+                bmr = (10 * data.weight) + (6.25 * data.height) - (5 * data.age) - 161;
+            }
+
+            // Step 2: Calculate TDEE (Total Daily Energy Expenditure)
+            const tdee = bmr * data.activity;
+
+            // Step 3: Adjust calories based on goal
+            let totalCalories;
+            switch (data.goal) {
+                case 'lose':
+                    totalCalories = tdee - 500; // Caloric deficit for weight loss
+                    break;
+                case 'gain':
+                    totalCalories = tdee + 400; // Caloric surplus for muscle gain
+                    break;
+                default: // 'maintain'
+                    totalCalories = tdee;
+                    break;
+            }
+            totalCalories = Math.round(totalCalories);
+
+            // Step 4: Calculate Macronutrients (example split: 40% C, 30% P, 30% F)
+            const proteinGrams = Math.round((totalCalories * 0.30) / 4);
+            const carbGrams = Math.round((totalCalories * 0.40) / 4);
+            const fatGrams = Math.round((totalCalories * 0.30) / 9);
+
+            return {
+                totalCalories,
+                proteinGrams,
+                carbGrams,
+                fatGrams
+            };
+        }
+        
+        // --- PDF Generation Logic ---
+        async function generatePDF(user, plan) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const margin = 15;
+            let y = 20;
+
+            // Header
+            doc.setFontSize(22);
+            doc.setFont("helvetica", "bold");
+            doc.text("Seu Plano de Dieta Personalizado", pageWidth / 2, y, { align: "center" });
+            y += 10;
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Preparado para: ${user.name}`, pageWidth / 2, y, { align: "center" });
+            y += 15;
+            
+            // Resumo
+            doc.setFontSize(16);
+            doc.setFont("helvetica", "bold");
+            doc.text("Resumo das suas Metas Diárias", margin, y);
+            y += 8;
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "normal");
+            doc.text(`- Objetivo: ${user.goal === 'lose' ? 'Emagrecer' : user.goal === 'gain' ? 'Ganhar Massa Muscular' : 'Manter o Peso'}`, margin + 5, y);
+            y += 7;
+            doc.text(`- Total de Calorias: ${plan.totalCalories} kcal`, margin + 5, y);
+            y += 7;
+            doc.text(`- Proteínas: ${plan.proteinGrams}g`, margin + 5, y);
+            y += 7;
+            doc.text(`- Carboidratos: ${plan.carbGrams}g`, margin + 5, y);
+            y += 7;
+            doc.text(`- Gorduras: ${plan.fatGrams}g`, margin + 5, y);
+            y += 15;
+            
+            // Cardápio Sugerido (Exemplo)
+            doc.setFontSize(16);
+            doc.setFont("helvetica", "bold");
+            doc.text("Exemplo de Cardápio para 1 Dia", margin, y);
+            y += 10;
+            
+            const mealPlanExample = {
+                "Café da Manhã (08:00)": [
+                    "Ovos mexidos (3 unidades)",
+                    "Fatia de pão integral (2 unidades)",
+                    "Fruta (1 porção, ex: mamão)"
+                ],
+                "Lanche da Manhã (10:30)": [
+                    "Iogurte natural (1 pote)",
+                    "Castanhas (1 punhado)"
+                ],
+                "Almoço (13:00)": [
+                    "Filé de frango grelhado (150g)",
+                    "Arroz integral (4 colheres de sopa)",
+                    "Feijão (2 conchas)",
+                    "Salada de folhas verdes à vontade"
+                ],
+                "Lanche da Tarde (16:30)": [
+                    "Whey Protein (1 scoop) com água",
+                    "Banana (1 unidade)"
+                ],
+                "Jantar (20:00)": [
+                    "Salmão assado (1 posta de 150g)",
+                    "Batata doce cozida (150g)",
+                    "Brócolis no vapor"
+                ]
+            };
+            
+            doc.setFontSize(12);
+            for (const meal in mealPlanExample) {
+                doc.setFont("helvetica", "bold");
+                doc.text(meal, margin, y);
+                y += 6;
+                doc.setFont("helvetica", "normal");
+                mealPlanExample[meal].forEach(item => {
+                    doc.text(`- ${item}`, margin + 5, y);
+                    y += 6;
+                });
+                y += 4;
+            }
+
+            // Disclaimer
+            y = doc.internal.pageSize.getHeight() - 25;
+            doc.setFontSize(10);
+            doc.setTextColor(100);
+            doc.text("AVISO IMPORTANTE:", margin, y);
+            y += 5;
+            doc.text("Este plano alimentar é uma sugestão gerada por algoritmos com base nos dados fornecidos. Ele não substitui a consulta com um nutricionista ou médico. Consulte um profissional de saúde antes de iniciar qualquer dieta.", margin, y, { maxWidth: pageWidth - (margin * 2) });
+
+
+            doc.save(`Plano_Dieta_${user.name.replace(/\s+/g, '_')}.pdf`);
+        }
+
+    </script>
+
+</body>
+</html>
